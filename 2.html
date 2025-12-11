@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ratio Calculator</title>
+  </head>
+
+  <body>
+    <h3>เลือกกรอกตัวเลข 1 ช่องจากด้านล่าง</h3>
+
+    <form id="ratioForm" onsubmit="return false;">
+      <table border="1" style="width: 50%">
+        <tbody>
+          <tr id="topvalue" style="text-align: center">
+            <td id="value0" datavalue="100">100</td>
+            <td id="value1" datavalue="710">710</td>
+            <td id="value2" datavalue="107">107</td>
+            <td id="value3" datavalue="315">315</td>
+            <td id="value4" datavalue="104">104</td>
+          </tr>
+
+          <tr>
+            <td>
+              <input type="text" id="input0" />
+            </td>
+            <td>
+              <input type="text" id="input1" />
+            </td>
+            <td>
+              <input type="text" id="input2" />
+            </td>
+            <td>
+              <input type="text" id="input3" />
+            </td>
+            <td>
+              <input type="text" id="input4" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <br />
+      <button type="button" onclick="calculateAll()">Go</button> &nbsp;&nbsp;
+      <button type="reset" onclick="clearFields()">Clear</button>
+    </form>
+
+    <script>
+      // กำหนดแถวบนเป็น Array
+      const numbertop = [100, 710, 107, 315, 104];
+      const numlength = numbertop.length;
+
+      /**
+        ฟังก์ชันหลักสำหรับเรียกใช้การคำนวณ เมื่อกดปุ่ม "Go"
+        จะค้นหาว่ากรอกค่าในช่องไหน และคำนวณช่องอื่นๆ
+       */
+      function calculateAll() {
+        // สร้าง Array ของ Element ช่อง Input ทั้งหมด
+        const inputElements = [];
+        for (let i = 0; i < numlength; i++) {
+          inputElements.push(document.getElementById(`input${i}`));
+        }
+
+        // 1. ค้นหาช่อง Input ที่ผู้ใช้กรอกค่า โดยใช้ findIndex (ใช้ Array Method จากคลิป ES6)
+        const baseIndex = inputElements.findIndex((input) => {
+          const value = input.value.trim();
+          return value !== "" && !isNaN(parseFloat(value));
+        });
+
+        // ถ้าเจอช่องที่กรอกและเป็นตัวเลข
+        if (baseIndex !== -1) {
+          const inputValue = parseFloat(inputElements[baseIndex].value.trim());
+
+          // 2. ทำการคำนวณ
+          const baseRatio = numbertop[baseIndex];
+
+          inputElements.forEach((inputElement, i) => {
+            if (i !== baseIndex) {
+              const targetRatio = numbertop[i];
+              let calculatedValue = (inputValue / baseRatio) * targetRatio;
+              inputElement.value = calculatedValue.toFixed(2);
+            }
+            // ไม่ต้องทำอะไรกับช่องที่กรอก (i === baseIndex)
+            // เนื่องจากเราไม่ได้ต้องการล้างค่าในช่องนั้น
+          });
+        }
+      }
+
+      /**
+       * ฟังก์ชันสำหรับล้างช่อง Input ทั้งหมด (ใช้ forEach แทน for loop เพื่อให้เป็น ES6)
+       * ถูกเรียกใช้เมื่อกดปุ่ม "Clear"
+       */
+      function clearFields() {
+        for (let i = 0; i < numlength; i++) {
+          document.getElementById(`input${i}`).value = "";
+        }
+      }
+    </script>
+  </body>
+</html>

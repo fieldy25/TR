@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1</title>
+  </head>
+
+  <body>
+    <!-- input -->
+    input number : <input type="number" id="numinput">
+    <!-- btn submit -->
+    <button onclick="generatestar()">generate</button>
+    <!-- output field -->
+    <div id="output1" style="margin-top: 10px;"></div>
+
+    <!-- script star -->
+    <script>
+      function generatestar() {
+        // ดึงข้อมูลจาก id numInput
+        const number = (document.getElementById("numinput").value);
+        let result = "";
+        // ส่งข้อมูลที่คำนวณไปที่ id output1
+        const output1 = document.getElementById("output1");
+
+        // คำนวณเศษว่าหารลงตัวหรือไหม
+        if (number % 2 === 0) {
+          // ถ้าลงตัวเลขคู่: หัวตั้ง
+          for (let i = 1; i <= number; i++) {   
+            result += "*".repeat(i) + "<br>";
+          }
+        } else {
+          // ถ้าไม่ลงเลขคี่: หัวกลับ
+          for (let i = number; i >= 1; i--) {
+            result += "*".repeat(i) + "<br>";
+          }
+        }
+        // ส่งข้อมูลกลับไปที่ result
+        output1.innerHTML = result;
+      }
+    </script>
+    
+  </body>
+</html>

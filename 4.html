@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .chart { width: 45%; display: inline-block; vertical-align: top; }
+</style>
+<div class="chart">
+    <canvas id="barchart"></canvas>
+</div>
+<div class="chart">
+    <canvas id="piechart"></canvas>
+</div>
+<script>
+    async function loadCharts() {
+        try {
+            const response = await fetch('https://www.trcloud.co/test/api.php');
+            const data = await response.json(); 
+            
+            // *** map data 
+            const labels = data.map(item => item.City); 
+            const values = data.map(item => parseInt(item.Population)); 
+
+            // bar chart
+            new Chart(document.getElementById('barchart'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Population by City',
+                        data: values,}]
+                }
+            });
+
+            // pie chart
+            new Chart(document.getElementById('piechart'), {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: [
+                            'red', 'green', 'yellow', 'blue', 'purple',
+                            'pink', 'black', 'gray', 'brown', 'lime'
+                        ]
+                    }]
+                }
+            });
+
+        } catch (error) {
+            console.error("Error loading data:", error);
+        }
+    }
+
+    loadCharts();
+</script>
+</body>
+</html>
